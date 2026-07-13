@@ -21,13 +21,12 @@ export function Hero({ onSeeItWork }: HeroProps) {
           Powered by the <TrademarkedMark />
         </p>
         <h1>
-          ASPEN IS NOW PREPARED FOR HOW ORGANISATIONS ARE STARTING TO BUY WITH
-          AI - TODAY AND INTO THE FUTURE
+          ASPEN IS READY FOR HOW ORGANISATIONS ARE STARTING TO BUY WITH AI
         </h1>
         <p className="hero-copy">
-          We structure what Aspen already publishes, turn each messy client
-          request into Aspen's clearest response, and publish that response for
-          people, approved agents and procurement systems.
+          We structure Aspen’s capabilities for agentic discovery. When a buyer
+          asks AI, the engine matches Aspen and builds its clearest
+          evidence-backed response.
         </p>
         <div className="transformation" aria-label="Core transformation">
           <span>WEBSITE IN. AGENT-READY ASPEN OUT.</span>
