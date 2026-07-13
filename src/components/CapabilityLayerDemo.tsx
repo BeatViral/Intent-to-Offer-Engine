@@ -1,10 +1,10 @@
 import type { CapabilityLayerResult } from "../types";
 
 const layerStages = [
-  "Reading published capabilities",
-  "Linking supporting evidence",
-  "Identifying limits and unknowns",
-  "Building the capability layer"
+  "Reading Aspen's public information",
+  "Keeping the evidence attached",
+  "Marking what Aspen must confirm",
+  "Preparing the answer for people and AI systems"
 ];
 
 interface CapabilityLayerDemoProps {
@@ -27,22 +27,22 @@ export function CapabilityLayerDemo({
   return (
     <div className="capability-layer-shell">
       <div className="layer-heading">
-        <p className="eyebrow">ASPEN WEBSITE TO CAPABILITY LAYER</p>
-        <h2 id="capability-heading">FIRST, WE STRUCTURE WHAT ASPEN KNOWS.</h2>
+        <p className="eyebrow">STEP 1</p>
+        <h2 id="capability-heading">TURN ASPEN'S WEBSITE INTO CLEAR ANSWERS.</h2>
         <p>
-          Aspen's published capabilities become a clear, evidence-backed
-          capability layer.
+          The engine reads Aspen's public capability information and keeps the
+          supporting evidence attached.
         </p>
         <p className="notice">Demonstration using curated public Aspen information.</p>
       </div>
 
       <div className="source-flow" aria-label="Product workflow">
         <span>ASPEN WEBSITE</span>
-        <span>ASPEN CAPABILITY LAYER</span>
-        <span>AGENT-READY PUBLISHING</span>
-        <span>A BUYER ASKS AI</span>
+        <span>CLEAR ASPEN CAPABILITIES</span>
+        <span>AGENT-READY ANSWER</span>
+        <span>BUYER ASKS AI</span>
         <span>ENGINE MATCHES ASPEN</span>
-        <span>AI PRESENTS ASPEN’S RESPONSE</span>
+        <span>AI SHOWS ASPEN'S RESPONSE</span>
       </div>
 
       <div className="source-list" aria-label="Aspen public information areas">
@@ -57,7 +57,7 @@ export function CapabilityLayerDemo({
         onClick={onBuildLayer}
         disabled={isStructuring}
       >
-        BUILD ASPEN'S CAPABILITY LAYER
+        BUILD THE ASPEN ANSWER LAYER
       </button>
 
       {isStructuring ? (
@@ -76,8 +76,11 @@ export function CapabilityLayerDemo({
       {capabilityBuilt ? (
         <div className="layer-result" aria-live="polite">
           <div>
-            <h2>ASPEN IS READY FOR AGENTIC DISCOVERY.</h2>
-            <p>Each capability now has a purpose, source and boundary.</p>
+            <h2>ASPEN'S INFORMATION IS READY FOR AI TO UNDERSTAND.</h2>
+            <p>
+              Each capability is now clear, evidence-backed and bounded by what
+              Aspen must confirm.
+            </p>
           </div>
 
           <div className="layer-examples">
@@ -106,7 +109,7 @@ export function CapabilityLayerDemo({
           </div>
 
           <button className="secondary-button" type="button" onClick={onTestMission}>
-            NOW SEE WHAT HAPPENS WHEN A BUYER ASKS AI
+            NOW LET A BUYER ASK AI
           </button>
         </div>
       ) : null}

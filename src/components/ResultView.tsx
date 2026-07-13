@@ -27,14 +27,14 @@ export function ResultView({
           aria-pressed={viewMode === "client"}
           onClick={() => onViewModeChange("client")}
         >
-          CLIENT VIEW
+          SIMPLE VIEW
         </button>
         <button
           type="button"
           aria-pressed={viewMode === "team"}
           onClick={() => onViewModeChange("team")}
         >
-          ASPEN TEAM VIEW
+          TECHNICAL VIEW
         </button>
       </div>
 
@@ -73,8 +73,8 @@ function ClientView({
   return (
     <div className="result-linear">
       <section className="result-block" aria-labelledby="client-needs">
-        <p className="notice">Engine interpretation - requires review.</p>
-        <h2 id="client-needs">1. WHAT THE BUYER IS ASKING FOR</h2>
+        <p className="notice">Plain-language interpretation - Aspen must review.</p>
+        <h2 id="client-needs">1. WHAT THE BUYER ASKED</h2>
         <p className="mission-summary">
           {result.parsedIntent.missionObjectives.join(". ")}.
         </p>
@@ -83,7 +83,7 @@ function ClientView({
             <span key={need}>{need}</span>
           ))}
         </div>
-        <h3>Still unclear</h3>
+        <h3>Still needs confirmation</h3>
         <ul className="compact-list">
           {result.parsedIntent.missingInformation.slice(0, 7).map((item) => (
             <li key={item}>{item}</li>
@@ -92,15 +92,15 @@ function ClientView({
       </section>
 
       <section className="result-block" aria-labelledby="matches-aspen">
-        <h2 id="matches-aspen">2. WHY ASPEN MATCHES</h2>
+        <h2 id="matches-aspen">2. WHY ASPEN FITS</h2>
         <CapabilityRows result={result} />
       </section>
 
       <section className="result-block" aria-labelledby="aspen-response">
-        <h2 id="aspen-response">3. THE ASPEN RESPONSE</h2>
+        <h2 id="aspen-response">3. THE CLEAR ASPEN RESPONSE</h2>
         <h3 className="response-title">{result.response.title}</h3>
         <p className="layer-built-line">
-          Built from Aspen capability records supported by public evidence.
+          Built only from public Aspen evidence.
         </p>
         <p className="notice">{result.response.titleDisclaimer}</p>
         <p>{result.response.summary}</p>
@@ -122,7 +122,7 @@ function ClientView({
       />
 
       <section className="result-block" aria-labelledby="aspen-confirm">
-        <h2 id="aspen-confirm">5. ASPEN MUST CONFIRM</h2>
+        <h2 id="aspen-confirm">5. WHAT ASPEN MUST CONFIRM</h2>
         <ul className="compact-list columns">
           {result.response.confirmationRequirements.slice(0, 12).map((item) => (
             <li key={item}>{item}</li>
@@ -147,20 +147,20 @@ function AgentReadyPublishing({
 }) {
   return (
     <section className="result-block agent-ready-block" aria-labelledby="agent-ready">
-      <h2 id="agent-ready">4. AI CAN PRESENT THIS RESPONSE</h2>
+      <h2 id="agent-ready">4. READY FOR PEOPLE AND AI SYSTEMS</h2>
       <p className="mission-summary">
-        The same Aspen response is published in a clear format that people,
-        approved AI agents and procurement systems can understand.
+        The same answer is available as a human-readable response and as a
+        structured record for approved digital systems.
       </p>
 
       <div className="publishing-outputs" aria-label="Published outputs">
         <div>
           <h3>Human response</h3>
-          <p>A clear Aspen solution for the client.</p>
+          <p>A clear answer a person can read.</p>
         </div>
         <div>
           <h3>Agent-ready response</h3>
-          <p>A structured, evidence-linked version of the same solution.</p>
+          <p>A structured version with evidence links.</p>
         </div>
       </div>
 

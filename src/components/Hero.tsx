@@ -20,17 +20,29 @@ export function Hero({ onSeeItWork }: HeroProps) {
         <p className="supporting-line">
           Powered by the <TrademarkedMark />
         </p>
-        <h1>
-          ASPEN IS READY FOR HOW ORGANISATIONS ARE STARTING TO BUY WITH AI
-        </h1>
+        <h1>ASPEN CAN BE UNDERSTOOD WHEN BUYERS ASK AI</h1>
         <p className="hero-copy">
-          We structure Aspen’s capabilities for agentic discovery. When a buyer
-          asks AI, the engine matches Aspen and builds its clearest
-          evidence-backed response.
+          The <TrademarkedMark /> turns Aspen's published capabilities into
+          clear, evidence-backed answers that people and approved AI systems can
+          understand.
         </p>
+        <ol className="plain-steps" aria-label="Simple product flow">
+          <li>
+            <span>1</span>
+            Aspen's website explains what Aspen can do.
+          </li>
+          <li>
+            <span>2</span>
+            A buyer asks AI for help.
+          </li>
+          <li>
+            <span>3</span>
+            The engine matches Aspen and creates a clear response.
+          </li>
+        </ol>
         <div className="transformation" aria-label="Core transformation">
-          <span>WEBSITE IN. AGENT-READY ASPEN OUT.</span>
-          <span>MESSY BUYER REQUEST IN. CLEAR ASPEN RESPONSE OUT.</span>
+          <span>ASPEN INFORMATION IN. CLEAR ANSWER OUT.</span>
+          <span>BUYER QUESTION IN. ASPEN RESPONSE OUT.</span>
         </div>
         <button className="primary-button" type="button" onClick={onSeeItWork}>
           SEE IT WORK

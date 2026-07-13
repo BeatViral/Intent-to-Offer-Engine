@@ -189,19 +189,20 @@ function App() {
 
         <section className="uses-section" aria-labelledby="uses-heading">
           <div className="section-inner">
-            <p className="eyebrow">ONE ENGINE. MANY ENTRY POINTS.</p>
-            <h2 id="uses-heading">ONE ENGINE. ACROSS ASPEN.</h2>
+            <p className="eyebrow">WHERE IT HELPS</p>
+            <h2 id="uses-heading">WHERE THIS CAN HELP ASPEN.</h2>
             <p className="section-lead">
-              It can sit wherever a client need first appears.
+              The same engine can support the places where buyers first ask for
+              help.
             </p>
             <div className="use-lines">
               {[
-                ["Website enquiries", "Turns an unclear need into an enquiry Aspen can review."],
-                ["Tender and RFP intake", "Turns long requirements into a clear mission brief."],
-                ["Aspen team workspace", "Helps teams shape a response from supported capabilities."],
-                ["Existing client requests", "Understands changing missions, locations and operating needs."],
-                ["Secure client portal", "Gives clients a clearer way to begin new requirements."],
-                ["CRM and proposal handover", "Moves the enquiry into Aspen's workflow."],
+                ["Website enquiries", "Turns an unclear question into a clear Aspen answer."],
+                ["Tender and RFP intake", "Pulls long requirements into a simpler brief."],
+                ["Aspen team workspace", "Helps teams review the answer and evidence."],
+                ["Existing client requests", "Reads changing needs, locations and constraints."],
+                ["Secure client portal", "Gives clients a clearer way to ask for help."],
+                ["CRM and proposal handover", "Moves the reviewed enquiry into Aspen's workflow."],
                 ["Procurement and approved-agent access", "Publishes structured records for approved systems."]
               ].map(([title, text]) => (
                 <div className="use-line" key={title}>
@@ -210,18 +211,18 @@ function App() {
                 </div>
               ))}
             </div>
-            <p className="entry-line">ONE ENGINE. MANY ENTRY POINTS.</p>
+            <p className="entry-line">ONE CLEAR ANSWER. MANY ENTRY POINTS.</p>
           </div>
         </section>
 
         <section className="final-section" aria-labelledby="final-heading">
           <div className="section-inner">
             <h2 id="final-heading">
-              ASPEN CAN NOW PUBLISH ANSWERS—NOT JUST WEB PAGES.
+              ASPEN CAN PUBLISH CLEAR ANSWERS, NOT JUST WEB PAGES.
             </h2>
             <p>
-              Each answer is clear to the client, traceable to Aspen's evidence
-              and structured for agentic discovery.
+              Each answer can be read by people, traced to Aspen's evidence and
+              structured for approved AI systems.
             </p>
           </div>
         </section>

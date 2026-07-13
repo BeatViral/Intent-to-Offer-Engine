@@ -25,13 +25,14 @@ export function OpportunityPanel({
       <p className="eyebrow">OPTIONAL HANDOFF</p>
       <h2 id="opportunity-heading">ENQUIRY FOR ASPEN</h2>
       <p className="notice">
-        The enquiry is an optional handoff. It is not the opportunity.
+        This is only a handoff for Aspen to review. The buyer intent remains
+        the opportunity.
       </p>
       <p>{opportunity.mission}</p>
 
       <div className="opportunity-grid">
         <div>
-          <h3>Client profile</h3>
+          <h3>Buyer profile</h3>
           <ul>
             <li>{opportunity.clientProfile.organisationType}</li>
             <li>{opportunity.clientProfile.population}</li>
@@ -43,7 +44,7 @@ export function OpportunityPanel({
           </ul>
         </div>
         <div>
-          <h3>Need areas</h3>
+          <h3>What they need</h3>
           <ul>
             {opportunity.needAreas.map((need) => (
               <li key={need}>{need}</li>
@@ -54,7 +55,7 @@ export function OpportunityPanel({
 
       <div className="opportunity-grid">
         <div>
-          <h3>Relevant Aspen capabilities</h3>
+          <h3>Aspen evidence</h3>
           <ul>
             {opportunity.relevantCapabilities.map((capability) => (
               <li key={capability.name}>
@@ -66,7 +67,7 @@ export function OpportunityPanel({
           </ul>
         </div>
         <div>
-          <h3>Questions Aspen should ask next</h3>
+          <h3>Questions for Aspen</h3>
           <ul>
             {opportunity.questionsAspenShouldAskNext.map((question) => (
               <li key={question}>{question}</li>
@@ -76,7 +77,7 @@ export function OpportunityPanel({
       </div>
 
       <div className="source-requirement">
-        <h3>Source requirement</h3>
+        <h3>Original request</h3>
         <p>{opportunity.sourceRequirement}</p>
       </div>
 

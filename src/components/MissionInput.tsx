@@ -21,12 +21,11 @@ export function MissionInput({
   return (
     <div className="demo-shell">
       <div className="demo-heading">
-        <p className="eyebrow">WORKING DEMONSTRATION</p>
-        <h2 id="demo-heading">NOW, A BUYER ASKS AI.</h2>
-        <p>This live buyer intent is the opportunity.</p>
+        <p className="eyebrow">STEP 2</p>
+        <h2 id="demo-heading">A BUYER ASKS AI FOR HELP.</h2>
+        <p>This is the moment Aspen needs a clear answer.</p>
         <p className="notice">
-          Uses Aspen's structured capability layer to discover the relevant
-          response.
+          Choose a sample buyer request or write your own.
         </p>
       </div>
 
@@ -53,13 +52,13 @@ export function MissionInput({
       </div>
 
       <div className="mission-field">
-        <label htmlFor="mission-text">Describe the situation in your own words</label>
+        <label htmlFor="mission-text">Buyer request</label>
         <textarea
           id="mission-text"
           value={missionText}
           onChange={(event) => onMissionTextChange(event.target.value)}
           rows={9}
-          placeholder="Describe the client mission, constraints and unknowns..."
+          placeholder="Describe what the buyer needs, where they need help and what is still unclear..."
         />
       </div>
 
@@ -70,7 +69,7 @@ export function MissionInput({
           onClick={onBuildResponse}
           disabled={isProcessing || !missionText.trim()}
         >
-          BUILD THE ASPEN RESPONSE
+          SHOW ASPEN'S RESPONSE
         </button>
       </div>
     </div>
