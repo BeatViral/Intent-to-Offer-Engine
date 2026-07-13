@@ -1,0 +1,34 @@
+{
+  "name": "aspen-mission-response-engine",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Independent concept demonstration for an Aspen Mission Response Engine powered by a deterministic Intent-to-Offer Engine.",
+  "scripts": {
+    "dev": "vite --config vite.config.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "test": "vitest run --config vitest.config.mjs",
+    "build": "tsc --noEmit && vite build --config vite.config.mjs",
+    "preview": "vite preview --config vite.config.mjs",
+    "sitemap": "node scripts/write-sitemap.mjs"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.7",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "eslint": "^9.17.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.16",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.19.0",
+    "vitest": "^2.1.8"
+  }
+}
