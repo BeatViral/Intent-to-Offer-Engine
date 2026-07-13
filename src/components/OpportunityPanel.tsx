@@ -12,18 +12,21 @@ export function OpportunityPanel({
   onDownloadStructuredRecord,
   onStartAgain
 }: OpportunityPanelProps) {
-  const [copyStatus, setCopyStatus] = useState("Copy opportunity brief");
+  const [copyStatus, setCopyStatus] = useState("Copy enquiry brief");
 
   const copyBrief = async () => {
     await navigator.clipboard.writeText(opportunity.markdown);
     setCopyStatus("Brief copied");
-    window.setTimeout(() => setCopyStatus("Copy opportunity brief"), 1800);
+    window.setTimeout(() => setCopyStatus("Copy enquiry brief"), 1800);
   };
 
   return (
     <section className="section-inner opportunity" aria-labelledby="opportunity-heading">
-      <p className="eyebrow">QUALIFIED OPPORTUNITY</p>
-      <h2 id="opportunity-heading">Mission</h2>
+      <p className="eyebrow">OPTIONAL HANDOFF</p>
+      <h2 id="opportunity-heading">ENQUIRY FOR ASPEN</h2>
+      <p className="notice">
+        The enquiry is an optional handoff. It is not the opportunity.
+      </p>
       <p>{opportunity.mission}</p>
 
       <div className="opportunity-grid">

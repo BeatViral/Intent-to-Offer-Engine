@@ -49,7 +49,7 @@ export class StructuredPublisher {
       proposedResponse: response,
       confirmationRequirements: response.confirmationRequirements,
       suggestedNextQuestions: opportunity.questionsAspenShouldAskNext,
-      nextAction: "Create qualified opportunity for Aspen review",
+      nextAction: "Prepare enquiry for Aspen review",
       verificationStatus:
         "Agent-ready concept record — designed to improve understanding, comparison and routing by approved digital systems; not an official Aspen proposal or quotation.",
       generationTimestamp,

@@ -196,12 +196,12 @@ function App() {
             </p>
             <div className="use-lines">
               {[
-                ["Website enquiries", "Turns an unclear need into a qualified opportunity."],
+                ["Website enquiries", "Turns an unclear need into an enquiry Aspen can review."],
                 ["Tender and RFP intake", "Turns long requirements into a clear mission brief."],
                 ["Aspen team workspace", "Helps teams shape a response from supported capabilities."],
                 ["Existing client requests", "Understands changing missions, locations and operating needs."],
                 ["Secure client portal", "Gives clients a clearer way to begin new requirements."],
-                ["CRM and proposal handover", "Moves the opportunity into Aspen's workflow."],
+                ["CRM and proposal handover", "Moves the enquiry into Aspen's workflow."],
                 ["Procurement and approved-agent access", "Publishes structured records for approved systems."]
               ].map(([title, text]) => (
                 <div className="use-line" key={title}>

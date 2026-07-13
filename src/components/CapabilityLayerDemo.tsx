@@ -39,10 +39,10 @@ export function CapabilityLayerDemo({
       <div className="source-flow" aria-label="Product workflow">
         <span>ASPEN WEBSITE</span>
         <span>ASPEN CAPABILITY LAYER</span>
-        <span>MESSY CLIENT REQUEST</span>
-        <span>CLEAR ASPEN RESPONSE</span>
         <span>AGENT-READY PUBLISHING</span>
-        <span>QUALIFIED OPPORTUNITY</span>
+        <span>A BUYER ASKS AI</span>
+        <span>ENGINE MATCHES ASPEN</span>
+        <span>AI PRESENTS ASPEN’S RESPONSE</span>
       </div>
 
       <div className="source-list" aria-label="Aspen public information areas">
@@ -76,7 +76,7 @@ export function CapabilityLayerDemo({
       {capabilityBuilt ? (
         <div className="layer-result" aria-live="polite">
           <div>
-            <h2>ASPEN'S CAPABILITY LAYER IS READY.</h2>
+            <h2>ASPEN IS READY FOR AGENTIC DISCOVERY.</h2>
             <p>Each capability now has a purpose, source and boundary.</p>
           </div>
 
@@ -106,7 +106,7 @@ export function CapabilityLayerDemo({
           </div>
 
           <button className="secondary-button" type="button" onClick={onTestMission}>
-            NOW TEST A CLIENT MISSION
+            NOW SEE WHAT HAPPENS WHEN A BUYER ASKS AI
           </button>
         </div>
       ) : null}

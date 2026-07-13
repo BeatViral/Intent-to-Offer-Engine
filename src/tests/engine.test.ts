@@ -310,7 +310,7 @@ describe("Response and publishing integrity", () => {
     expect(result.structuredRecord.generationTimestamp).toBe(fixedClock.now());
   });
 
-  it("produces a qualified opportunity brief", () => {
+  it("produces an enquiry handoff brief", () => {
     const result = createMissionResponse(
       scenarioText("existing-mission-expansion"),
       "existing-mission-expansion",
@@ -319,6 +319,7 @@ describe("Response and publishing integrity", () => {
 
     expect(result.opportunity.markdown).toContain("## Mission");
     expect(result.opportunity.questionsAspenShouldAskNext.length).toBeGreaterThan(0);
+    expect(result.structuredRecord.nextAction).toBe("Prepare enquiry for Aspen review");
   });
 
   it("ensures no price is invented", () => {

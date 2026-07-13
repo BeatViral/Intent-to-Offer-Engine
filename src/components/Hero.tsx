@@ -30,8 +30,8 @@ export function Hero({ onSeeItWork }: HeroProps) {
           people, approved agents and procurement systems.
         </p>
         <div className="transformation" aria-label="Core transformation">
-          <span>WEBSITE IN. CAPABILITY LAYER OUT.</span>
-          <span>MESSY REQUEST IN. CLEAR RESPONSE PUBLISHED OUT.</span>
+          <span>WEBSITE IN. AGENT-READY ASPEN OUT.</span>
+          <span>MESSY BUYER REQUEST IN. CLEAR ASPEN RESPONSE OUT.</span>
         </div>
         <button className="primary-button" type="button" onClick={onSeeItWork}>
           SEE IT WORK

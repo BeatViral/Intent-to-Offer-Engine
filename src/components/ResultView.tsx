@@ -74,7 +74,7 @@ function ClientView({
     <div className="result-linear">
       <section className="result-block" aria-labelledby="client-needs">
         <p className="notice">Engine interpretation - requires review.</p>
-        <h2 id="client-needs">1. WHAT THE CLIENT NEEDS</h2>
+        <h2 id="client-needs">1. WHAT THE BUYER IS ASKING FOR</h2>
         <p className="mission-summary">
           {result.parsedIntent.missionObjectives.join(". ")}.
         </p>
@@ -91,8 +91,13 @@ function ClientView({
         </ul>
       </section>
 
+      <section className="result-block" aria-labelledby="matches-aspen">
+        <h2 id="matches-aspen">2. WHY ASPEN MATCHES</h2>
+        <CapabilityRows result={result} />
+      </section>
+
       <section className="result-block" aria-labelledby="aspen-response">
-        <h2 id="aspen-response">2. THE ASPEN RESPONSE</h2>
+        <h2 id="aspen-response">3. THE ASPEN RESPONSE</h2>
         <h3 className="response-title">{result.response.title}</h3>
         <p className="layer-built-line">
           Built from Aspen capability records supported by public evidence.
@@ -116,20 +121,15 @@ function ClientView({
         onStructuredOpenChange={onStructuredOpenChange}
       />
 
-      <section className="result-block" aria-labelledby="matches-aspen">
-        <h2 id="matches-aspen">3. WHY THIS MATCHES ASPEN</h2>
-        <CapabilityRows result={result} />
-      </section>
-
       <section className="result-block" aria-labelledby="aspen-confirm">
-        <h2 id="aspen-confirm">4. ASPEN MUST CONFIRM</h2>
+        <h2 id="aspen-confirm">5. ASPEN MUST CONFIRM</h2>
         <ul className="compact-list columns">
           {result.response.confirmationRequirements.slice(0, 12).map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
         <button className="primary-button" type="button" onClick={onCreateOpportunity}>
-          CREATE QUALIFIED OPPORTUNITY
+          PREPARE ENQUIRY FOR ASPEN
         </button>
       </section>
     </div>
@@ -147,7 +147,7 @@ function AgentReadyPublishing({
 }) {
   return (
     <section className="result-block agent-ready-block" aria-labelledby="agent-ready">
-      <h2 id="agent-ready">READY FOR PEOPLE. READY FOR DIGITAL SYSTEMS.</h2>
+      <h2 id="agent-ready">4. AI CAN PRESENT THIS RESPONSE</h2>
       <p className="mission-summary">
         The same Aspen response is published in a clear format that people,
         approved AI agents and procurement systems can understand.
@@ -161,10 +161,6 @@ function AgentReadyPublishing({
         <div>
           <h3>Agent-ready response</h3>
           <p>A structured, evidence-linked version of the same solution.</p>
-        </div>
-        <div>
-          <h3>Qualified opportunity</h3>
-          <p>A complete enquiry Aspen can review and act on.</p>
         </div>
       </div>
 
@@ -284,7 +280,7 @@ function TeamView({ result }: { result: EngineResult }) {
       </section>
 
       <section className="result-block" aria-labelledby="team-brief">
-        <h2 id="team-brief">Draft opportunity brief</h2>
+        <h2 id="team-brief">Draft enquiry brief</h2>
         <pre className="brief-preview">
           <code>{result.opportunity.markdown}</code>
         </pre>

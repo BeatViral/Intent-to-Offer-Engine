@@ -22,8 +22,8 @@ export function MissionInput({
     <div className="demo-shell">
       <div className="demo-heading">
         <p className="eyebrow">WORKING DEMONSTRATION</p>
-        <h2 id="demo-heading">NOW, WHAT IS KEEPING THE CLIENT UP AT NIGHT?</h2>
-        <p>Choose a mission or describe another one.</p>
+        <h2 id="demo-heading">NOW, A BUYER ASKS AI.</h2>
+        <p>This live buyer intent is the opportunity.</p>
         <p className="notice">
           Uses Aspen's structured capability layer to discover the relevant
           response.
