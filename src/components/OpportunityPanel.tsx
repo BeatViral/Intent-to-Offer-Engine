@@ -86,7 +86,7 @@ export function OpportunityPanel({
           type="button"
           onClick={onDownloadStructuredRecord}
         >
-          Download structured record
+          Download agent-ready record
         </button>
         <button className="ghost-button" type="button" onClick={onStartAgain}>
           Start again

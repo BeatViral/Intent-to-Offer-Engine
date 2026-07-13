@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { scenarios } from "../data/scenarios";
 import { aspenCapabilities } from "../data/aspenCapabilities";
+import { aspenPublishedSources } from "../data/aspenPublishedSources";
 import { CapabilityMatcher } from "../engine/CapabilityMatcher";
+import { CapabilityStructurer } from "../engine/CapabilityStructurer";
 import { IntentParser } from "../engine/IntentParser";
 import { MissionDecomposer } from "../engine/MissionDecomposer";
-import { createMissionResponse } from "../engine";
+import { createCapabilityLayer, createMissionResponse } from "../engine";
+import { WebsiteDiagnostic } from "../engine/WebsiteDiagnostic";
 import type { Clock, ScenarioId } from "../types";
 
 const fixedClock: Clock = {
@@ -121,6 +124,85 @@ describe("MissionDecomposer", () => {
   });
 });
 
+describe("WebsiteDiagnostic and CapabilityStructurer", () => {
+  it("produces a diagnostic from curated Aspen page data", () => {
+    const diagnostic = new WebsiteDiagnostic().inspect(
+      aspenCapabilities,
+      aspenPublishedSources
+    );
+
+    expect(diagnostic.publicSourceAreas.map((source) => source.name)).toEqual(
+      expect.arrayContaining([
+        "Virtual Care",
+        "Humanitarian and Crisis Response",
+        "Australian Operations"
+      ])
+    );
+    expect(diagnostic.capabilityAreas.length).toBe(aspenCapabilities.length);
+  });
+
+  it("creates capability records from the diagnostic", () => {
+    const diagnostic = new WebsiteDiagnostic().inspect(
+      aspenCapabilities,
+      aspenPublishedSources
+    );
+    const layer = new CapabilityStructurer().structure(
+      diagnostic,
+      aspenCapabilities
+    );
+
+    expect(layer.records).toHaveLength(aspenCapabilities.length);
+    expect(layer.examples.map((example) => example.capabilityId)).toEqual(
+      expect.arrayContaining([
+        "virtual-care",
+        "retrieval-medicine",
+        "humanitarian-crisis-response",
+        "occupational-health"
+      ])
+    );
+  });
+
+  it("preserves evidence links in structured records", () => {
+    const layer = createCapabilityLayer();
+
+    expect(
+      layer.records.every((record) =>
+        record.evidence.every((evidence) =>
+          evidence.sourceUrl.startsWith("https://www.aspenmedical.com/")
+        )
+      )
+    ).toBe(true);
+  });
+
+  it("retains limitations in structured records", () => {
+    const layer = createCapabilityLayer();
+
+    expect(layer.records.every((record) => record.limitations.length > 0)).toBe(true);
+    expect(layer.diagnostic.limitations.length).toBeGreaterThan(0);
+  });
+
+  it("uses the same capability records in mission matching", () => {
+    const result = createMissionResponse(
+      scenarioText("remote-complex-operation"),
+      "remote-complex-operation",
+      fixedClock
+    );
+    const layerIds = result.capabilityLayer.records.map((record) => record.id);
+
+    expect(result.matches.length).toBeGreaterThan(0);
+    expect(result.matches.every((match) => layerIds.includes(match.capability.id))).toBe(
+      true
+    );
+  });
+
+  it("confirms that the diagnostic does not perform live scraping", () => {
+    const layer = createCapabilityLayer();
+
+    expect(layer.diagnostic.liveScrapingPerformed).toBe(false);
+    expect(layer.diagnostic.demonstrationStatus).toContain("No live Aspen website scraping");
+  });
+});
+
 describe("CapabilityMatcher", () => {
   const parser = new IntentParser();
   const decomposer = new MissionDecomposer();
@@ -186,6 +268,19 @@ describe("Response and publishing integrity", () => {
     expect(result.response.stages.map((stage) => stage.componentTitle)).not.toContain(
       "Pricing"
     );
+  });
+
+  it("excludes unsupported claims after the capability layer is built", () => {
+    const result = createMissionResponse(
+      "We need a virtual clinic, guaranteed mobilisation tomorrow and fixed pricing.",
+      "custom",
+      fixedClock
+    );
+
+    expect(result.parsedIntent.unsupportedRequirements).toEqual(
+      expect.arrayContaining(["pricing", "guaranteed outcome"])
+    );
+    expect(JSON.stringify(result.matches)).not.toMatch(/guaranteed mobilisation/i);
   });
 
   it("produces different outputs for different scenarios", () => {

@@ -51,7 +51,7 @@ export class StructuredPublisher {
       suggestedNextQuestions: opportunity.questionsAspenShouldAskNext,
       nextAction: "Create qualified opportunity for Aspen review",
       verificationStatus:
-        "Concept structured record - not an official Aspen proposal or quotation.",
+        "Agent-ready concept record — designed to improve understanding, comparison and routing by approved digital systems; not an official Aspen proposal or quotation.",
       generationTimestamp,
       jsonLd: this.toJsonLd(response, intent, matches)
     };
@@ -85,7 +85,7 @@ export class StructuredPublisher {
           "@type": "PropertyValue",
           name: "Concept status",
           value:
-            "Independent concept demonstration; not an official offer, quotation or approved Aspen product."
+            "Agent-ready concept demonstration; not an official offer, quotation or approved Aspen product."
         },
         {
           "@type": "PropertyValue",

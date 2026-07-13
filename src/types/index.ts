@@ -38,6 +38,58 @@ export interface AspenCapability {
   limitations: string[];
 }
 
+export interface AspenPublishedSourceArea {
+  name: string;
+  sourceTitle: string;
+  sourceUrl: string;
+  sourceType: SourceType;
+  capabilityIds: string[];
+}
+
+export interface WebsiteDiagnosticSource {
+  name: string;
+  sourceTitle: string;
+  sourceUrl: string;
+  sourceType: SourceType;
+  capabilityIds: string[];
+}
+
+export interface WebsiteDiagnosticCapability {
+  capabilityId: string;
+  name: string;
+  purpose: string;
+  publicEvidence: CapabilityEvidence[];
+  sectors: string[];
+  missionEnvironments: string[];
+  limitations: string[];
+  missingOrUnconfirmedInformation: string[];
+}
+
+export interface WebsiteDiagnosticResult {
+  publicSourceAreas: WebsiteDiagnosticSource[];
+  capabilityAreas: WebsiteDiagnosticCapability[];
+  limitations: string[];
+  confirmationRequirements: string[];
+  demonstrationStatus: string;
+  liveScrapingPerformed: false;
+}
+
+export interface CapabilityLayerExample {
+  capabilityId: string;
+  name: string;
+  purpose: string;
+  evidenceLabel: string;
+  relevantWhen: string;
+  aspenMustConfirm: string;
+  sourceUrl: string;
+}
+
+export interface CapabilityLayerResult {
+  diagnostic: WebsiteDiagnosticResult;
+  records: AspenCapability[];
+  examples: CapabilityLayerExample[];
+}
+
 export interface Scenario {
   id: ScenarioId;
   label: string;
@@ -166,6 +218,7 @@ export interface StructuredRecord {
 }
 
 export interface EngineResult {
+  capabilityLayer: CapabilityLayerResult;
   parsedIntent: ParsedIntent;
   workstreams: MissionWorkstream[];
   matches: CapabilityMatch[];

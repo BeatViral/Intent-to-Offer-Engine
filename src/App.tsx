@@ -1,20 +1,27 @@
 import { useRef, useState } from "react";
+import { CapabilityLayerDemo } from "./components/CapabilityLayerDemo";
 import { Hero } from "./components/Hero";
 import { MissionInput } from "./components/MissionInput";
 import { OpportunityPanel } from "./components/OpportunityPanel";
 import { ProcessingStages } from "./components/ProcessingStages";
 import { ResultView } from "./components/ResultView";
 import { scenarios } from "./data/scenarios";
-import { createMissionResponse } from "./engine";
-import type { EngineResult, ScenarioId } from "./types";
+import { createCapabilityLayer, createMissionResponse } from "./engine";
+import type { CapabilityLayerResult, EngineResult, ScenarioId } from "./types";
 
 type ViewMode = "client" | "team";
 
 const defaultScenario = scenarios[0];
 
 function App() {
+  const capabilityRef = useRef<HTMLElement | null>(null);
   const demoRef = useRef<HTMLElement | null>(null);
   const resultRef = useRef<HTMLElement | null>(null);
+  const [capabilityLayer, setCapabilityLayer] = useState<CapabilityLayerResult>(
+    () => createCapabilityLayer()
+  );
+  const [isStructuring, setIsStructuring] = useState(false);
+  const [capabilityBuilt, setCapabilityBuilt] = useState(false);
   const [selectedScenario, setSelectedScenario] = useState<ScenarioId>(
     defaultScenario.id
   );
@@ -27,6 +34,10 @@ function App() {
 
   const scrollToDemo = () => {
     demoRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const scrollToCapability = () => {
+    capabilityRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const scrollToResult = () => {
@@ -81,6 +92,17 @@ function App() {
     }, 1200);
   };
 
+  const handleBuildCapabilityLayer = () => {
+    setIsStructuring(true);
+    setCapabilityBuilt(false);
+
+    window.setTimeout(() => {
+      setCapabilityLayer(createCapabilityLayer());
+      setIsStructuring(false);
+      setCapabilityBuilt(true);
+    }, 1150);
+  };
+
   const handleStartAgain = () => {
     setSelectedScenario(defaultScenario.id);
     setMissionText(defaultScenario.prompt);
@@ -108,9 +130,25 @@ function App() {
 
   return (
     <div className="app">
-      <Hero onSeeItWork={scrollToDemo} />
+      <Hero onSeeItWork={scrollToCapability} />
 
       <main>
+        <section
+          className="capability-section"
+          ref={capabilityRef}
+          aria-labelledby="capability-heading"
+        >
+          <div className="section-inner">
+            <CapabilityLayerDemo
+              capabilityLayer={capabilityLayer}
+              isStructuring={isStructuring}
+              capabilityBuilt={capabilityBuilt}
+              onBuildLayer={handleBuildCapabilityLayer}
+              onTestMission={scrollToDemo}
+            />
+          </div>
+        </section>
+
         <section className="demo-section" ref={demoRef} aria-labelledby="demo-heading">
           <div className="section-inner">
             <MissionInput
@@ -152,7 +190,7 @@ function App() {
             <p className="eyebrow">ONE ENGINE. MANY ENTRY POINTS.</p>
             <h2 id="uses-heading">ONE ENGINE. ACROSS ASPEN.</h2>
             <p className="section-lead">
-              The same engine can sit wherever a client need first appears.
+              It can sit wherever a client need first appears.
             </p>
             <div className="use-lines">
               {[
@@ -170,16 +208,19 @@ function App() {
                 </div>
               ))}
             </div>
+            <p className="entry-line">ONE ENGINE. MANY ENTRY POINTS.</p>
           </div>
         </section>
 
         <section className="final-section" aria-labelledby="final-heading">
           <div className="section-inner">
             <h2 id="final-heading">
-              TODAY, COMPANIES PUBLISH WEB PAGES.
-              <span>TOMORROW, THEY PUBLISH ANSWERS.</span>
+              ASPEN CAN NOW PUBLISH ANSWERS—NOT JUST WEB PAGES.
             </h2>
-            <p>When a client describes the mission, Aspen can respond with clarity.</p>
+            <p>
+              Each answer is clear to the client, traceable to Aspen's evidence
+              and structured for agentic discovery.
+            </p>
           </div>
         </section>
       </main>

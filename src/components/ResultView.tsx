@@ -39,44 +39,32 @@ export function ResultView({
       </div>
 
       {viewMode === "client" ? (
-        <ClientView result={result} onCreateOpportunity={onCreateOpportunity} />
+        <ClientView
+          result={result}
+          structuredOpen={structuredOpen}
+          onCreateOpportunity={onCreateOpportunity}
+          onStructuredOpenChange={onStructuredOpenChange}
+        />
       ) : (
         <TeamView result={result} />
       )}
-
-      <div className="structured-toggle">
-        <button
-          className="secondary-button"
-          type="button"
-          onClick={() => onStructuredOpenChange(!structuredOpen)}
-          aria-expanded={structuredOpen}
-          aria-controls="structured-record"
-        >
-          View structured record
-        </button>
-      </div>
-
-      {structuredOpen ? (
-        <div className="structured-record" id="structured-record">
-          <p className="notice">
-            Concept structured record - not an official Aspen proposal or
-            quotation.
-          </p>
-          <pre>
-            <code>{JSON.stringify(result.structuredRecord, null, 2)}</code>
-          </pre>
-        </div>
-      ) : null}
     </div>
   );
 }
 
 interface ClientViewProps {
   result: EngineResult;
+  structuredOpen: boolean;
   onCreateOpportunity: () => void;
+  onStructuredOpenChange: (open: boolean) => void;
 }
 
-function ClientView({ result, onCreateOpportunity }: ClientViewProps) {
+function ClientView({
+  result,
+  structuredOpen,
+  onCreateOpportunity,
+  onStructuredOpenChange
+}: ClientViewProps) {
   const needs = [
     ...result.parsedIntent.explicitNeeds,
     ...result.parsedIntent.interpretedNeeds
@@ -106,6 +94,9 @@ function ClientView({ result, onCreateOpportunity }: ClientViewProps) {
       <section className="result-block" aria-labelledby="aspen-response">
         <h2 id="aspen-response">2. THE ASPEN RESPONSE</h2>
         <h3 className="response-title">{result.response.title}</h3>
+        <p className="layer-built-line">
+          Built from Aspen capability records supported by public evidence.
+        </p>
         <p className="notice">{result.response.titleDisclaimer}</p>
         <p>{result.response.summary}</p>
         <div className="stage-list">
@@ -118,6 +109,12 @@ function ClientView({ result, onCreateOpportunity }: ClientViewProps) {
           ))}
         </div>
       </section>
+
+      <AgentReadyPublishing
+        result={result}
+        structuredOpen={structuredOpen}
+        onStructuredOpenChange={onStructuredOpenChange}
+      />
 
       <section className="result-block" aria-labelledby="matches-aspen">
         <h2 id="matches-aspen">3. WHY THIS MATCHES ASPEN</h2>
@@ -136,6 +133,74 @@ function ClientView({ result, onCreateOpportunity }: ClientViewProps) {
         </button>
       </section>
     </div>
+  );
+}
+
+function AgentReadyPublishing({
+  result,
+  structuredOpen,
+  onStructuredOpenChange
+}: {
+  result: EngineResult;
+  structuredOpen: boolean;
+  onStructuredOpenChange: (open: boolean) => void;
+}) {
+  return (
+    <section className="result-block agent-ready-block" aria-labelledby="agent-ready">
+      <h2 id="agent-ready">READY FOR PEOPLE. READY FOR DIGITAL SYSTEMS.</h2>
+      <p className="mission-summary">
+        The same Aspen response is published in a clear format that people,
+        approved AI agents and procurement systems can understand.
+      </p>
+
+      <div className="publishing-outputs" aria-label="Published outputs">
+        <div>
+          <h3>Human response</h3>
+          <p>A clear Aspen solution for the client.</p>
+        </div>
+        <div>
+          <h3>Agent-ready response</h3>
+          <p>A structured, evidence-linked version of the same solution.</p>
+        </div>
+        <div>
+          <h3>Qualified opportunity</h3>
+          <p>A complete enquiry Aspen can review and act on.</p>
+        </div>
+      </div>
+
+      <button
+        className="secondary-button"
+        type="button"
+        onClick={() => onStructuredOpenChange(!structuredOpen)}
+        aria-expanded={structuredOpen}
+        aria-controls="agent-ready-record"
+      >
+        VIEW AGENT-READY RESPONSE
+      </button>
+
+      {structuredOpen ? (
+        <div className="structured-record" id="agent-ready-record">
+          <p className="notice">
+            Agent-ready concept record — designed to improve understanding,
+            comparison and routing by approved digital systems.
+          </p>
+          <div className="agent-record-grid">
+            <div>
+              <h3>Structured JSON</h3>
+              <pre>
+                <code>{JSON.stringify(result.structuredRecord, null, 2)}</code>
+              </pre>
+            </div>
+            <div>
+              <h3>JSON-LD</h3>
+              <pre>
+                <code>{JSON.stringify(result.structuredRecord.jsonLd, null, 2)}</code>
+              </pre>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </section>
   );
 }
 
@@ -208,6 +273,11 @@ function TeamView({ result }: { result: EngineResult }) {
         </div>
       </section>
 
+      <section className="result-block" aria-labelledby="team-source-layer">
+        <h2 id="team-source-layer">Source capability layer</h2>
+        <SourceCapabilityLayer result={result} />
+      </section>
+
       <section className="result-block" aria-labelledby="team-capabilities">
         <h2 id="team-capabilities">Matched capabilities and evidence</h2>
         <CapabilityRows result={result} />
@@ -219,6 +289,30 @@ function TeamView({ result }: { result: EngineResult }) {
           <code>{result.opportunity.markdown}</code>
         </pre>
       </section>
+    </div>
+  );
+}
+
+function SourceCapabilityLayer({ result }: { result: EngineResult }) {
+  const capabilityRecordsUsed = result.matches.map((match) => match.capability.name);
+  const officialSourcesUsed = result.matches.map((match) => match.evidence.sourceTitle);
+  const clientNeedsMatched = result.matches.map((match) => match.clientNeed);
+  const limitationsRetained = result.matches.map((match) => match.limitation);
+
+  return (
+    <div className="source-layer-grid">
+      <InfoList title="Capability records used" items={capabilityRecordsUsed} />
+      <InfoList title="Official sources used" items={officialSourcesUsed} />
+      <InfoList title="Client needs matched" items={clientNeedsMatched} />
+      <InfoList title="Limitations retained" items={limitationsRetained} />
+      <InfoList
+        title="Unsupported requests"
+        items={result.parsedIntent.unsupportedRequirements}
+      />
+      <InfoList
+        title="Aspen confirmation required"
+        items={result.response.confirmationRequirements.slice(0, 6)}
+      />
     </div>
   );
 }

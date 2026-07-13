@@ -238,6 +238,7 @@ h3 {
   color: var(--freedom-blue);
 }
 
+.capability-section,
 .demo-section,
 .result-section,
 .uses-section,
@@ -245,6 +246,7 @@ h3 {
   padding: 5rem 0;
 }
 
+.capability-layer-shell,
 .demo-shell,
 .opportunity {
   border: 1px solid var(--line);
@@ -253,19 +255,112 @@ h3 {
   box-shadow: 0 22px 60px rgba(16, 42, 67, 0.08);
 }
 
+.capability-layer-shell,
 .demo-shell {
   padding: 2rem;
 }
 
+.layer-heading,
 .demo-heading {
   max-width: 720px;
   margin-bottom: 1.7rem;
 }
 
+.layer-heading p:not(.eyebrow),
 .demo-heading p:last-child,
 .section-lead {
   color: var(--soft-slate);
   font-size: 1.08rem;
+}
+
+.source-flow {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.6rem 0;
+}
+
+.source-flow span {
+  position: relative;
+  min-height: 4rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.85rem;
+  background: linear-gradient(180deg, #ffffff, var(--horizon-blue));
+  color: var(--mission-navy);
+  font-family: "Manrope", Arial, sans-serif;
+  font-weight: 800;
+}
+
+.source-flow span:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  right: -0.62rem;
+  width: 0.48rem;
+  height: 0.48rem;
+  border-top: 2px solid var(--freedom-blue);
+  border-right: 2px solid var(--freedom-blue);
+  content: "";
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.source-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.4rem;
+}
+
+.source-list span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  background: #ffffff;
+  color: var(--mission-navy);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.layer-processing {
+  margin-bottom: 0;
+}
+
+.layer-result {
+  display: grid;
+  gap: 1.2rem;
+  margin-top: 1.6rem;
+  animation: rise 360ms ease-out;
+}
+
+.layer-result h2 {
+  margin-bottom: 0.4rem;
+}
+
+.layer-result > div:first-child p {
+  margin-bottom: 0;
+  color: var(--soft-slate);
+}
+
+.layer-examples {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+
+.layer-example-row {
+  display: grid;
+  grid-template-columns: 1.35fr 0.7fr 1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.layer-example-row p {
+  margin-bottom: 0;
+  color: var(--soft-slate);
 }
 
 .scenario-grid {
@@ -443,6 +538,13 @@ textarea {
   font-size: 1.6rem;
 }
 
+.layer-built-line {
+  margin-bottom: 0.35rem;
+  color: #244c3a;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
 .stage-list {
   display: grid;
   gap: 0;
@@ -516,6 +618,29 @@ textarea {
   gap: 0.8rem;
 }
 
+.publishing-outputs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0;
+}
+
+.publishing-outputs > div {
+  border-top: 3px solid var(--care-mint);
+  padding-top: 0.85rem;
+}
+
+.publishing-outputs p {
+  margin-bottom: 0;
+  color: var(--soft-slate);
+}
+
+.agent-record-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
 pre {
   max-width: 100%;
   overflow: auto;
@@ -534,6 +659,7 @@ code {
 }
 
 .team-grid,
+.source-layer-grid,
 .opportunity-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -623,6 +749,14 @@ code {
   color: var(--soft-slate);
 }
 
+.entry-line {
+  margin: 1.8rem 0 0;
+  color: var(--freedom-blue);
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
 .final-section {
   padding-top: 6rem;
 }
@@ -662,6 +796,17 @@ code {
   }
 }
 
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (max-width: 860px) {
   h1 {
     font-size: 2.8rem;
@@ -671,15 +816,23 @@ code {
     font-size: 2rem;
   }
 
+  .source-flow,
   .scenario-grid,
   .processing ol,
   .team-grid,
+  .source-layer-grid,
+  .publishing-outputs,
   .opportunity-grid {
     grid-template-columns: 1fr;
   }
 
+  .source-flow span::after {
+    display: none;
+  }
+
   .stage-row,
   .capability-row,
+  .layer-example-row,
   .workstream-list > div,
   .use-line {
     grid-template-columns: 1fr;
@@ -707,6 +860,7 @@ code {
     font-size: 1.55rem;
   }
 
+  .capability-section,
   .demo-section,
   .result-section,
   .uses-section,
@@ -714,6 +868,7 @@ code {
     padding: 3.2rem 0;
   }
 
+  .capability-layer-shell,
   .demo-shell,
   .opportunity {
     padding: 1rem;

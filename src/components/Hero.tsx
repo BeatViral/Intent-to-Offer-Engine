@@ -15,12 +15,13 @@ export function Hero({ onSeeItWork }: HeroProps) {
           AI - TODAY AND INTO THE FUTURE
         </h1>
         <p className="hero-copy">
-          A client describes the mission.
-          <span>The engine shapes the clearest Aspen response.</span>
+          We structure what Aspen already publishes, turn each messy client
+          request into Aspen's clearest response, and publish that response for
+          people, approved agents and procurement systems.
         </p>
         <div className="transformation" aria-label="Core transformation">
-          <span>MESSY MISSION IN.</span>
-          <span>CLEAR ASPEN RESPONSE OUT.</span>
+          <span>WEBSITE IN. CAPABILITY LAYER OUT.</span>
+          <span>MESSY REQUEST IN. CLEAR RESPONSE PUBLISHED OUT.</span>
         </div>
         <button className="primary-button" type="button" onClick={onSeeItWork}>
           SEE IT WORK

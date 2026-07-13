@@ -1,0 +1,93 @@
+{
+  "demonstrationStatus": "Independent concept demonstration using curated public Aspen information. No live Aspen website scraping is performed.",
+  "productWorkflow": [
+    "Aspen website",
+    "Aspen capability layer",
+    "Messy client request",
+    "Clear Aspen response",
+    "Agent-ready publishing",
+    "Qualified opportunity"
+  ],
+  "publicSourceAreas": [
+    {
+      "name": "Virtual Care",
+      "sourceUrl": "https://www.aspenmedical.com/digital-health/virtual-care"
+    },
+    {
+      "name": "Humanitarian and Crisis Response",
+      "sourceUrl": "https://www.aspenmedical.com/sectors/humanitarian-and-crisis-response"
+    },
+    {
+      "name": "Defence and National Security",
+      "sourceUrl": "https://www.aspenmedical.com/sectors/defence-and-national-security"
+    },
+    {
+      "name": "Primary Healthcare",
+      "sourceUrl": "https://www.aspenmedical.com/health-services/primary-healthcare"
+    },
+    {
+      "name": "Occupational Health",
+      "sourceUrl": "https://www.aspenmedical.com/health-services/occupational-health"
+    },
+    {
+      "name": "Retrieval Medicine",
+      "sourceUrl": "https://www.aspenmedical.com/health-services/retrieval-medicine"
+    },
+    {
+      "name": "Clinical Governance",
+      "sourceUrl": "https://www.aspenmedical.com/about/clinical-governance"
+    },
+    {
+      "name": "Vitaport",
+      "sourceUrl": "https://www.aspenmedical.com/health-technology/vitaport"
+    },
+    {
+      "name": "Energy and Resources",
+      "sourceUrl": "https://www.aspenmedical.com/sectors/energy-and-resources"
+    },
+    {
+      "name": "Australian Operations",
+      "sourceUrl": "https://www.aspenmedical.com/regions/australia"
+    }
+  ],
+  "capabilityRecordsCreated": [
+    "humanitarian-crisis-response",
+    "remote-complex-operations",
+    "primary-healthcare",
+    "virtual-care",
+    "occupational-health",
+    "retrieval-medicine",
+    "health-infrastructure",
+    "health-logistics",
+    "clinical-governance",
+    "training-capability-strengthening",
+    "vitaport"
+  ],
+  "evidenceReferences": [
+    "https://www.aspenmedical.com/sectors/humanitarian-and-crisis-response",
+    "https://www.aspenmedical.com/sectors/energy-and-resources",
+    "https://www.aspenmedical.com/health-services/primary-healthcare",
+    "https://www.aspenmedical.com/digital-health/virtual-care",
+    "https://www.aspenmedical.com/health-services/occupational-health",
+    "https://www.aspenmedical.com/health-services/retrieval-medicine",
+    "https://www.aspenmedical.com/health-infrastructure/health-infrastructure",
+    "https://www.aspenmedical.com/health-infrastructure/health-logistics",
+    "https://www.aspenmedical.com/about/clinical-governance",
+    "https://www.aspenmedical.com/health-services/training",
+    "https://www.aspenmedical.com/health-technology/vitaport"
+  ],
+  "limitations": [
+    "Capabilities are structured from curated public information only.",
+    "Aspen must approve every capability, claim, evidence source, limitation and publishing rule for a real implementation.",
+    "No availability, geographic coverage, pricing, staffing, mobilisation time, outcome, accreditation or service guarantee is created."
+  ],
+  "confirmationRequirements": [
+    "final service scope",
+    "locations",
+    "delivery model",
+    "availability",
+    "data and security requirements",
+    "pricing",
+    "contractual terms"
+  ]
+}

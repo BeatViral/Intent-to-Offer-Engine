@@ -1,14 +1,28 @@
 import { aspenCapabilities } from "../data/aspenCapabilities";
+import { aspenPublishedSources } from "../data/aspenPublishedSources";
 import type { Clock, EngineResult, ScenarioId } from "../types";
 import { CapabilityMatcher } from "./CapabilityMatcher";
+import { CapabilityStructurer } from "./CapabilityStructurer";
 import { IntentParser } from "./IntentParser";
 import { MissionDecomposer } from "./MissionDecomposer";
 import { OpportunityCompiler } from "./OpportunityCompiler";
 import { ResponseCompiler } from "./ResponseCompiler";
 import { StructuredPublisher } from "./StructuredPublisher";
+import { WebsiteDiagnostic } from "./WebsiteDiagnostic";
 
 export const systemClock: Clock = {
   now: () => new Date().toISOString()
+};
+
+export const createCapabilityLayer = () => {
+  const websiteDiagnostic = new WebsiteDiagnostic();
+  const capabilityStructurer = new CapabilityStructurer();
+  const diagnostic = websiteDiagnostic.inspect(
+    aspenCapabilities,
+    aspenPublishedSources
+  );
+
+  return capabilityStructurer.structure(diagnostic, aspenCapabilities);
 };
 
 export const createMissionResponse = (
@@ -16,6 +30,7 @@ export const createMissionResponse = (
   scenarioHint: ScenarioId = "custom",
   clock: Clock = systemClock
 ): EngineResult => {
+  const capabilityLayer = createCapabilityLayer();
   const intentParser = new IntentParser();
   const missionDecomposer = new MissionDecomposer();
   const capabilityMatcher = new CapabilityMatcher();
@@ -25,7 +40,11 @@ export const createMissionResponse = (
 
   const parsedIntent = intentParser.parse(sourceRequest, scenarioHint);
   const workstreams = missionDecomposer.decompose(parsedIntent);
-  const matches = capabilityMatcher.match(parsedIntent, workstreams, aspenCapabilities);
+  const matches = capabilityMatcher.match(
+    parsedIntent,
+    workstreams,
+    capabilityLayer.records
+  );
   const response = responseCompiler.compile(parsedIntent, matches);
   const opportunity = opportunityCompiler.compile(parsedIntent, matches, response);
   const structuredRecord = structuredPublisher.publish(
@@ -37,6 +56,7 @@ export const createMissionResponse = (
   );
 
   return {
+    capabilityLayer,
     parsedIntent,
     workstreams,
     matches,

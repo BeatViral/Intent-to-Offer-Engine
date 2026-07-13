@@ -6,12 +6,14 @@ Independent concept demonstration powered by the Intent-to-Offer Engine.
 
 The demo turns a messy client mission into a clearer Aspen response path:
 
-1. understand the mission;
-2. separate needs, constraints and unknowns;
-3. match public Aspen capability evidence;
-4. compile a buyer-specific response;
-5. create a qualified opportunity brief;
-6. publish a human-readable and machine-readable record.
+1. structure curated public Aspen source areas into a capability layer;
+2. understand the client mission;
+3. separate needs, constraints and unknowns;
+4. match public Aspen capability evidence;
+5. compile a buyer-specific response;
+6. publish an agent-ready response for approved digital systems;
+7. create a qualified opportunity brief;
+8. preserve a human-readable and machine-readable record.
 
 This is not an official Aspen Medical product, proposal or representation.
 
@@ -23,6 +25,8 @@ The application does not call an external AI API. It uses deterministic TypeScri
 - `MissionDecomposer`
 - `CapabilityMatcher`
 - `EvidenceValidator`
+- `WebsiteDiagnostic`
+- `CapabilityStructurer`
 - `ResponseCompiler`
 - `OpportunityCompiler`
 - `StructuredPublisher`
@@ -76,6 +80,7 @@ The presets and custom input use the same engine.
 ## Public Structured Files
 
 - `public/agent/aspen-capabilities.json`
+- `public/agent/diagnostic-summary.json`
 - `public/agent/sample-responses.json`
 - `public/robots.txt`
 - `public/sitemap.xml`
@@ -139,3 +144,8 @@ Set `VITE_BASE_PATH=/` for Vercel if needed. No server functions or credentials 
 ## Real Implementation Path
 
 A production Aspen implementation could connect the same interfaces to approved internal capability data, CRM records, secure client intake, proposal workflows and authorised publishing systems while keeping the evidence and confirmation rules intact.
+
+Agent-ready publishing is a core stage of the concept. It does not guarantee
+selection or recommendation by any AI system; it is designed to improve
+understanding, comparison and routing by approved agents and procurement
+systems.
