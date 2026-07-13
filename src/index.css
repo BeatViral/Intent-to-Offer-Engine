@@ -70,7 +70,11 @@ h3,
 .secondary-button,
 .ghost-button,
 .scenario-button,
-.supporting-line {
+.supporting-line,
+.inventor-line,
+.ip-badge,
+.footer-ip-line,
+.footer-meta-line {
   font-family: "Manrope", Arial, sans-serif;
   letter-spacing: 0;
 }
@@ -158,6 +162,14 @@ h3 {
   font-size: 0.95rem;
 }
 
+.product-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.35rem;
+}
+
 .eyebrow {
   margin-bottom: 0.35rem;
   color: var(--freedom-blue);
@@ -166,10 +178,54 @@ h3 {
   text-transform: uppercase;
 }
 
+.product-heading-row .eyebrow {
+  margin-bottom: 0;
+}
+
 .supporting-line {
-  margin-bottom: 2.2rem;
+  margin-bottom: 0.25rem;
   color: var(--soft-slate);
   font-weight: 700;
+}
+
+.trademarked-mark {
+  white-space: nowrap;
+}
+
+.trademark-symbol {
+  margin-left: 0.02em;
+  font-size: 0.55em;
+  line-height: 0;
+  vertical-align: super;
+}
+
+.inventor-line {
+  margin-bottom: 2.2rem;
+  color: var(--soft-slate);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ip-badge {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.ip-badge > span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.2rem 0.5rem;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--soft-slate);
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
 .hero-copy {
@@ -784,7 +840,21 @@ code {
 }
 
 .site-footer p {
+  margin-bottom: 0.45rem;
+}
+
+.site-footer p:last-child {
   margin-bottom: 0;
+}
+
+.footer-ip-line,
+.footer-meta-line {
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.footer-meta-line a {
+  font-weight: 800;
 }
 
 @keyframes progress {

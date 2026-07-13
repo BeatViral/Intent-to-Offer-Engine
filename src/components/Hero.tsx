@@ -1,3 +1,9 @@
+import {
+  IntellectualPropertyBadge,
+  TrademarkedMark
+} from "./IntellectualPropertyBadge";
+import { intellectualPropertyStatus } from "../config/intellectualProperty";
+
 interface HeroProps {
   onSeeItWork: () => void;
 }
@@ -8,8 +14,16 @@ export function Hero({ onSeeItWork }: HeroProps) {
       <div className="hero-horizon" aria-hidden="true" />
       <div className="section-inner hero-inner">
         <p className="concept-label">Aspen Medical - Independent Concept Demonstration</p>
-        <p className="eyebrow">ASPEN MISSION RESPONSE ENGINE</p>
-        <p className="supporting-line">Powered by the Intent-to-Offer Engine</p>
+        <div className="product-heading-row">
+          <p className="eyebrow">ASPEN MISSION RESPONSE ENGINE</p>
+          <IntellectualPropertyBadge />
+        </div>
+        <p className="supporting-line">
+          Powered by the <TrademarkedMark />
+        </p>
+        <p className="inventor-line">
+          An original invention by {intellectualPropertyStatus.inventor}
+        </p>
         <h1>
           ASPEN IS NOW PREPARED FOR HOW ORGANISATIONS ARE STARTING TO BUY WITH
           AI - TODAY AND INTO THE FUTURE

@@ -1,10 +1,12 @@
 import { useRef, useState } from "react";
 import { CapabilityLayerDemo } from "./components/CapabilityLayerDemo";
 import { Hero } from "./components/Hero";
+import { TrademarkedMark } from "./components/IntellectualPropertyBadge";
 import { MissionInput } from "./components/MissionInput";
 import { OpportunityPanel } from "./components/OpportunityPanel";
 import { ProcessingStages } from "./components/ProcessingStages";
 import { ResultView } from "./components/ResultView";
+import { intellectualPropertyStatus } from "./config/intellectualProperty";
 import { scenarios } from "./data/scenarios";
 import { createCapabilityLayer, createMissionResponse } from "./engine";
 import type { CapabilityLayerResult, EngineResult, ScenarioId } from "./types";
@@ -227,10 +229,21 @@ function App() {
 
       <footer className="site-footer">
         <div className="section-inner">
+          <p className="footer-ip-line">
+            <TrademarkedMark /> &mdash; original invention by{" "}
+            {intellectualPropertyStatus.inventor}.
+          </p>
           <p>
             This independent concept demonstration uses publicly available Aspen
             Medical information. It is not an official Aspen Medical product,
             proposal or representation.
+          </p>
+          <p className="footer-meta-line">
+            Copyright &copy; 2026 Beat Viral. Product of Beat Viral. Made in
+            Australia. Email:{" "}
+            <a href="mailto:mahmoodkhanteam@gmail.com">
+              mahmoodkhanteam@gmail.com
+            </a>
           </p>
         </div>
       </footer>
