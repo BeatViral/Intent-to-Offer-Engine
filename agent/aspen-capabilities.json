@@ -1,0 +1,89 @@
+{
+  "concept": "Aspen Mission Response Engine",
+  "status": "Independent concept dataset using public Aspen Medical information",
+  "retrievedAt": "2026-07-13",
+  "capabilities": [
+    {
+      "id": "humanitarian-crisis-response",
+      "name": "Humanitarian and crisis response",
+      "sourceUrl": "https://www.aspenmedical.com/sectors/humanitarian-and-crisis-response",
+      "supportedClaim": "Rapid-response healthcare in complex humanitarian environments, including clinical teams, logistics, governance and public-health programs.",
+      "verificationStatus": "supported_by_public_aspen_source"
+    },
+    {
+      "id": "remote-complex-operations",
+      "name": "Remote and complex operations",
+      "sourceUrl": "https://www.aspenmedical.com/sectors/energy-and-resources",
+      "supportedClaim": "Tailored clinical support for remote, offshore and high-risk operations.",
+      "verificationStatus": "supported_by_public_aspen_source"
+    },
+    {
+      "id": "primary-healthcare",
+      "name": "Primary healthcare",
+      "sourceUrl": "https://www.aspenmedical.com/health-services/primary-healthcare",
+      "supportedClaim": "Comprehensive primary healthcare spanning early intervention, prevention, diagnosis, treatment and follow-up.",
+      "verificationStatus": "supported_by_public_aspen_source"
+    },
+    {
+      "id": "virtual-care",
+      "name": "Virtual care",
+      "sourceUrl": "https://www.aspenmedical.com/digital-health/virtual-care",
+      "supportedClaim": "Clinician-led virtual health programs including telehealth, triage, referrals, monitoring and follow-up.",
+      "verificationStatus": "supported_by_public_aspen_source"
+    },
+    {
+      "id": "occupational-health",
+      "name": "Occupational health",
+      "sourceUrl": "https://www.aspenmedical.com/health-services/occupational-health",
+      "supportedClaim": "Workforce health services including assessments, surveillance, injury management, rehabilitation and health promotion.",
+      "verificationStatus": "supported_by_public_aspen_source"
+    },
+    {
+      "id": "retrieval-medicine",
+      "name": "Retrieval medicine",
+      "sourceUrl": "https://www.aspenmedical.com/health-services/retrieval-medicine",
+      "supportedClaim": "Patient retrieval and medical transfer by air, land or sea with clinical coordination and handover support.",
+      "verificationStatus": "supported_by_public_aspen_source"
+    },
+    {
+      "id": "health-infrastructure",
+      "name": "Deployable health infrastructure",
+      "sourceUrl": "https://www.aspenmedical.com/health-infrastructure/health-infrastructure",
+      "supportedClaim": "Planning, building, operating and managing hospitals, clinics, modular facilities, field hospitals and surge solutions.",
+      "verificationStatus": "supported_by_public_aspen_source"
+    },
+    {
+      "id": "health-logistics",
+      "name": "Health logistics",
+      "sourceUrl": "https://www.aspenmedical.com/health-infrastructure/health-logistics",
+      "supportedClaim": "Medical procurement, warehousing, cold chain, kitting, customs support, final-mile delivery and tracking.",
+      "verificationStatus": "supported_by_public_aspen_source"
+    },
+    {
+      "id": "clinical-governance",
+      "name": "Clinical governance",
+      "sourceUrl": "https://www.aspenmedical.com/about/clinical-governance",
+      "supportedClaim": "Clinical governance framework covering leadership, patient safety, clinical performance, safe environments and consumer partnerships.",
+      "verificationStatus": "supported_by_public_aspen_source"
+    },
+    {
+      "id": "training-capability-strengthening",
+      "name": "Training and capability strengthening",
+      "sourceUrl": "https://www.aspenmedical.com/health-services/training",
+      "supportedClaim": "Tailored clinical and operational training for readiness, emergency care and remote or field settings.",
+      "verificationStatus": "supported_by_public_aspen_source"
+    },
+    {
+      "id": "vitaport",
+      "name": "Vitaport workforce-health technology",
+      "sourceUrl": "https://www.aspenmedical.com/health-technology/vitaport",
+      "supportedClaim": "Secure workforce-health platform integrating wellbeing, compliance, care access and leader visibility.",
+      "verificationStatus": "supported_by_public_aspen_source"
+    }
+  ],
+  "limitations": [
+    "No Aspen system was accessed.",
+    "No price, staffing commitment, availability, clinical outcome or implementation timeline is represented.",
+    "Every capability still requires Aspen confirmation before any proposal or offer."
+  ]
+}

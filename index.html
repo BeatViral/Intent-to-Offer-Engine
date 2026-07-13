@@ -12,5 +12,15 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script type="module">
+      if (location.hostname.endsWith("github.io")) {
+        const stylesheet = document.createElement("link");
+        stylesheet.rel = "stylesheet";
+        stylesheet.href = "/Intent-to-Offer-Engine/assets/index.css";
+        document.head.appendChild(stylesheet);
+        const pagesBundle = "/Intent-to-Offer-Engine/assets/index.js";
+        import(/* @vite-ignore */ pagesBundle);
+      }
+    </script>
   </body>
 </html>

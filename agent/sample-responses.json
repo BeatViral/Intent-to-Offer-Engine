@@ -1,0 +1,19 @@
+{
+  "samples": [
+    {
+      "scenarioType": "remote-complex-operation",
+      "workingTitle": "ASPEN REMOTE MISSION HEALTH SUPPORT MODEL",
+      "titleDisclaimer": "Engine-generated working title - not an existing or Aspen-approved service name.",
+      "matchedCapabilityIds": [
+        "remote-complex-operations",
+        "primary-healthcare",
+        "virtual-care",
+        "retrieval-medicine",
+        "occupational-health",
+        "clinical-governance"
+      ],
+      "nextAction": "Create qualified opportunity for Aspen review",
+      "verificationStatus": "Concept sample - not an official Aspen proposal or quotation."
+    }
+  ]
+}

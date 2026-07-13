@@ -8,5 +8,17 @@ const base = process.env.VERCEL
 
 export default defineConfig({
   base,
-  plugins: [react()]
+  plugins: [react()],
+  build: {
+    rollupOptions: {
+      output: {
+        entryFileNames: "assets/index.js",
+        chunkFileNames: "assets/[name].js",
+        assetFileNames: (assetInfo) =>
+          assetInfo.name?.endsWith(".css")
+            ? "assets/index.css"
+            : "assets/[name][extname]"
+      }
+    }
+  }
 });

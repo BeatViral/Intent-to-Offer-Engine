@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://beatviral.github.io/Intent-to-Offer-Engine/sitemap.xml
