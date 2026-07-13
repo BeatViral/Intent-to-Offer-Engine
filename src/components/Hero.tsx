@@ -2,7 +2,6 @@ import {
   IntellectualPropertyBadge,
   TrademarkedMark
 } from "./IntellectualPropertyBadge";
-import { intellectualPropertyStatus } from "../config/intellectualProperty";
 
 interface HeroProps {
   onSeeItWork: () => void;
@@ -20,9 +19,6 @@ export function Hero({ onSeeItWork }: HeroProps) {
         </div>
         <p className="supporting-line">
           Powered by the <TrademarkedMark />
-        </p>
-        <p className="inventor-line">
-          An original invention by {intellectualPropertyStatus.inventor}
         </p>
         <h1>
           ASPEN IS NOW PREPARED FOR HOW ORGANISATIONS ARE STARTING TO BUY WITH
